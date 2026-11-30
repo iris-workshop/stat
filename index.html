@@ -108,7 +108,7 @@ ${anovaPreview(i,j)}${questionVisual(i,j)}<div class="question">${esc(display.q)
 const interactiveCards={
   "0:48": [
     {
-      "kind": "table",
+      "kind": "choice",
       "prompt": [
         "Which calculation is correct?",
         "哪個計算過程正確？",
@@ -4386,9 +4386,9 @@ const interactiveCards={
     {
       "kind": "table",
       "prompt": [
-        "For a one-tailed test with α=0.05, what is the area from 0 to |Z|? Tap the corresponding cell.",
-        "對於單尾檢定，α=0.05，那麼0至|Z|之間的面積是多少？請點選對應的儲存格。",
-        "对于单尾检验，α=0.05，那么0至|Z|的面积是多少？请点击对应的单元格。"
+        "For a one-tailed test with α=0.05, the target area from 0 to |Z| is 0.4500. Tap either of the two equally close cells.",
+        "對於單尾檢定，α=0.05，0至|Z|之間的目標面積是0.4500。請點選兩個同樣接近的儲存格之一。",
+        "对于单尾检验，α=0.05，0至|Z|之间的目标面积是0.4500。请点击两个同样接近的单元格之一。"
       ],
       "axis": "|Z|",
       "rows": ["1.5", "1.6", "1.7"],
@@ -4399,16 +4399,17 @@ const interactiveCards={
         ["0.4554", "0.4564", "0.4573", "0.4582", "0.4591", "0.4599", "0.4608", "0.4616", "0.4625", "0.4633"]
       ],
       "correct": [1, 5],
+      "correctCells": [[1, 4], [1, 5]],
       "note": [
-        "This Z table displays the area from 0 to |Z|.",
-        "這張Z表顯示0至|Z|之間的面積。",
-        "这张Z表显示0至|Z|之间的面积。"
+        "Both 0.4495 and 0.4505 are 0.0005 away from 0.4500.",
+        "0.4495與0.4505距離0.4500同樣是0.0005。",
+        "0.4495与0.4505距离0.4500同样是0.0005。"
       ],
-      "result": "1.6 + 0.05 = 1.65 ≈ 1.645",
+      "result": "Z = 1.64 or 1.65 from the table; standard critical value = 1.645",
       "explanation": [
-        "The closest table entries bracket the exact critical value 1.645; it is commonly rounded to 1.65 in a two-decimal Z table.",
-        "表中最接近的數值夾住精確臨界值1.645；使用兩位小數Z表時通常寫成1.65。",
-        "表中最接近的数值夹住精确临界值1.645；使用两位小数Z表时通常写成1.65。"
+        "0.4495 gives Z=1.64 and 0.4505 gives Z=1.65. Both table entries are equally close to 0.4500, so both are accepted. The standard critical value lies between them and is written as 1.645.",
+        "0.4495對應Z=1.64，0.4505對應Z=1.65；兩格距離0.4500同樣接近，因此兩者都接受。標準臨界值位於兩者之間，寫作1.645。",
+        "0.4495对应Z=1.64，0.4505对应Z=1.65；两格距离0.4500同样接近，因此两者都接受。标准临界值位于两者之间，写作1.645。"
       ]
     },
     {
@@ -5265,9 +5266,9 @@ const interactiveCards={
       "kind": "choice",
       "math": true,
       "prompt": [
-        "Which formula and calculation correctly give the 95% confidence interval?",
-        "哪個帶字母的公式及計算能正確得出95%置信區間？",
-        "哪个带字母的公式及计算能正确得出95%置信区间？"
+        "The critical value is z = 1.96. Which formula and calculation correctly give the 95% confidence interval?",
+        "已知臨界值 z = 1.96，哪個帶字母的公式及計算能正確得出95%置信區間？",
+        "已知临界值 z = 1.96，哪个带字母的公式及计算能正确得出95%置信区间？"
       ],
       "options": [
         [
@@ -7535,6 +7536,8 @@ interactiveCards['7:3'].splice(1,0,{
     '≠代表两个方向的差异都计算在内，所以拒绝域分布在两个尾部。'
   ]
 });
+/* Keep the two blanks visible in the English alpha-level question. */
+for(const unit of bank)for(const question of unit)if(question.q.startsWith('A alpha level of 0.05 means that'))question.q='An alpha level of 0.05 means that the decision to __________ the null hypothesis has a __________ in 100 chance of being incorrect.';
 /* Every Z lookup uses the same one-tail table showing area from 0 to |Z|. */
 Object.values(interactiveCards).forEach(stages=>stages.forEach(stage=>{
   if(stage.kind!=='table'||stage.axis!=='|Z|')return;
@@ -7624,9 +7627,52 @@ function leaderboardRating(s){const total=Math.max(1,Number(s.total)||1),accurac
 function renderLeaderboardData(){const visits=document.getElementById('visitTotal'),body=document.getElementById('leaderboardBody');if(!visits||!body)return;const data=window.firebaseStatsData||{};visits.textContent=Number.isFinite(data.visits)?data.visits:'—';if(data.error){body.innerHTML=`<div class="leaderboard-empty">${tr('Leaderboard is temporarily unavailable.','排行榜暫時無法載入。','排行榜暂时无法载入。')}</div>`;return}if(!data.ready){body.innerHTML=`<div class="leaderboard-empty">${tr('Connecting…','正在連線…','正在连接…')}</div>`;return}const scores=(data.scores||[]).slice().sort((a,b)=>leaderboardRating(b)-leaderboardRating(a)||(b.score/b.total)-(a.score/a.total)||b.total-a.total||a.durationMs-b.durationMs||String(a.nickname).localeCompare(String(b.nickname))).slice(0,50);if(!scores.length){body.innerHTML=`<div class="leaderboard-empty">${tr('No scores yet. Complete a random quiz to be first!','暫時未有成績。完成隨機組題，成為第一名吧！','暂时没有成绩。完成随机组题，成为第一名吧！')}</div>`;return}body.innerHTML=scores.map((s,i)=>`<div class="leaderboard-row${s.id===window.currentLeaderboardEntryId?' current-entry':''}" data-score-id="${esc(s.id||'')}"><span class="rank">${['🥇','🥈','🥉'][i]||i+1}</span><span class="name">${esc(s.nickname)}</span><span class="score">${s.score}/${s.total}</span><span class="time">${leaderboardTime(s.durationMs)}</span></div>`).join('');const current=body.querySelector('.current-entry');if(current)setTimeout(()=>current.scrollIntoView({behavior:'smooth',block:'center'}),120)}
 function leaderboard(){transition++;busy=false;queue=[];mode='leaderboard';save();M.innerHTML=`<section class="leaderboard-page"><div class="leaderboard-intro"><div class="leaderboard-mascot" role="img" aria-label="Iris"><img src="assets/iris-happy-transparent.png" alt="Iris"></div><div class="bubble-stack"><div class="visitor-bubble">${tr('Already ','已有','已有')}<strong id="visitTotal">—</strong>${tr(' people have joined the challenge. Give it a try!','人加入挑戰，快來試試吧！','人加入挑战，快来试试吧！')}</div><div class="visitor-bubble quiz-hint-bubble"><span class="random-quiz-icon" aria-hidden="true">${ico('shuffle')}</span>${tr('Complete one random quiz to join the leaderboard.','完成一次random quiz就可以加入排行榜。','完成一次random quiz就可以加入排行榜。')}</div></div></div><div class="leaderboard-card"><div class="leaderboard-head"><span>${tr('Rank','名次','名次')}</span><span>${tr('Nickname','暱稱','昵称')}</span><span style="text-align:right">${tr('Score','答對','答对')}</span><span style="text-align:right">${tr('Time','用時','用时')}</span></div><div id="leaderboardBody"><div class="leaderboard-empty">${tr('Connecting…','正在連線…','正在连接…')}</div></div></div></section>${nav('trophy')}`;renderLeaderboardData();window.scrollTo(0,0)}
 startRandom=function(){document.querySelectorAll('.celebration').forEach(e=>e.remove());transition++;mode='random';randomStartedAt=Date.now();randomElapsed=0;let all=bank.flatMap((unit,i)=>unit.map((_,j)=>[i,j])).filter(([i,j])=>!removedQuestionKeys.has(i+':'+j));for(let i=all.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}queue=[];let remaining=randomCount;for(const item of all){const weight=randomQuestionWeight(item);if(weight<=remaining){queue.push(item);remaining-=weight;if(!remaining)break}}randomTotalSteps=randomCount-remaining;if(randomTotalSteps<randomCount){for(const item of all){if(queue.some(q=>q[0]===item[0]&&q[1]===item[1])||randomQuestionWeight(item)!==1)continue;queue.push(item);randomTotalSteps++;if(randomTotalSteps===randomCount)break}}begin()};
-randomComplete=function(){mode='randomResult';randomElapsed=randomElapsed||Math.max(1000,Date.now()-randomStartedAt);randomScore=[correct,randomTotalSteps||randomScore[1]];let savedNick='';try{savedNick=localStorage.getItem('statsAdventureNickname')||''}catch(e){}M.innerHTML=`<section class="lesson-result random-result-page"><button class="random-result-close" onclick="randomMenu()" aria-label="${tr('Close','關閉','关闭')}">×</button><div class="finish-iris">${irisFace('complete')}</div><h1>${tr('Quiz complete!','練習完成！','练习完成！')}</h1><div class="result-score">${randomScore[0]}/${randomScore[1]}</div><div class="score-submit"><label for="leaderNickname">${tr('Add this score to the leaderboard','把這次成績加入排行榜','把这次成绩加入排行榜')}</label><div class="score-submit-row"><input id="leaderNickname" maxlength="20" autocomplete="nickname" value="${esc(savedNick)}" placeholder="${tr('Nickname','暱稱','昵称')}"><button class="green" id="scoreSubmitButton" onclick="submitLeaderboardScore()">${tr('Submit','提交','提交')}</button></div><div id="scoreSubmitStatus" class="score-submit-status"></div></div></section>`;window.scrollTo(0,0)};
+randomComplete=function(){mode='randomResult';randomElapsed=randomElapsed||Math.max(1000,Date.now()-randomStartedAt);randomScore=[correct,randomTotalSteps||randomScore[1]];let savedNick='';try{savedNick=localStorage.getItem('statsAdventureNickname')||''}catch(e){}M.innerHTML=`<section class="lesson-result random-result-page"><button class="random-result-close" onclick="randomMenu()" aria-label="${tr('Close','關閉','关闭')}">×</button><div class="finish-iris">${irisFace('complete')}</div><h1>${tr('Quiz complete!','練習完成！','练习完成！')}</h1><div class="result-score">${randomScore[0]}/${randomScore[1]}</div><div class="random-result-time">${tr('Time','用時','用时')}：${leaderboardTime(randomElapsed)}</div><div class="score-submit"><label for="leaderNickname">${tr('Add this score to the leaderboard','把這次成績加入排行榜','把这次成绩加入排行榜')}</label><div class="score-submit-row"><input id="leaderNickname" maxlength="20" autocomplete="nickname" value="${esc(savedNick)}" placeholder="${tr('Nickname','暱稱','昵称')}"><button class="green" id="scoreSubmitButton" onclick="submitLeaderboardScore()">${tr('Submit','提交','提交')}</button></div><div id="scoreSubmitStatus" class="score-submit-status"></div></div></section>`;window.scrollTo(0,0)};
 async function submitLeaderboardScore(){const input=document.getElementById('leaderNickname'),button=document.getElementById('scoreSubmitButton'),status=document.getElementById('scoreSubmitStatus'),nickname=(input?.value||'').trim();if(!status||!button)return;status.classList.remove('error');if(!nickname){status.textContent=tr('Please enter a nickname.','請輸入暱稱。','请输入昵称。');status.classList.add('error');input?.focus();return}if(!window.statsFirebase){status.textContent=tr('Still connecting. Please try again in a moment.','仍在連線，請稍後再試。','仍在连接，请稍后再试。');status.classList.add('error');return}button.disabled=true;status.textContent=tr('Submitting…','正在提交…','正在提交…');try{const entryId=await window.statsFirebase.submitScore(nickname,randomScore[0],randomScore[1],randomElapsed);try{localStorage.setItem('statsAdventureNickname',nickname)}catch(e){}window.currentLeaderboardEntryId=entryId;leaderboard()}catch(e){status.textContent=tr('Could not submit. Please try again.','提交失敗，請再試一次。','提交失败，请再试一次。');status.classList.add('error');button.disabled=false}}
 celebrate=function(big,label){document.querySelectorAll('.celebration').forEach(e=>e.remove());const el=document.createElement('div');el.className='celebration '+(big?'big':'');el.innerHTML=(big?'':`<div class="success-pop">${ico('check')}<strong>${label||tr('Great job!','真棒！','真棒！')}</strong></div>`)+Array.from({length:big?44:20},(_,i)=>`<i style="--x:${3+Math.random()*94}vw;--r:${Math.random()*720}deg;--d:${Math.random()*.35}s;--c:${['#ffcd36','#58cc02','#a886e8','#60bdf1','#ff7f78'][i%5]}"></i>`).join('');document.body.append(el);setTimeout(()=>el.remove(),big?2800:520)};
+// Arm the automatic advance before drawing the feedback screen. If a malformed
+// question ever throws while rendering, the quiz can still move to the next item.
+pick=function(k){
+  if(reveal||busy)return;
+  selected=k;
+  const [i,j]=queue[pos],q=bank[i][j],key=q.o.indexOf(q.a.split('\n')[0]),ok=options[k]?.k===key;
+  playFeedbackSound(ok);record(ok);
+  if(ok){
+    busy=true;reveal=true;
+    const token=++transition;
+    setTimeout(()=>{if(token===transition)advance()},850);
+    try{render();M.querySelectorAll('button').forEach(button=>button.disabled=true);celebrate(false)}catch(error){console.error('Correct-answer feedback could not render; advancing safely.',error)}
+  }else{reveal=true;render()}
+};
+grade=function(ok){
+  if(busy)return;
+  playFeedbackSound(ok);record(ok);
+  if(!ok){advance();return}
+  busy=true;
+  const token=++transition;
+  setTimeout(()=>{if(token===transition)advance()},850);
+  try{const face=M.querySelector('.quiziris .iris-face');if(face)face.outerHTML=irisFace('correct');celebrate(false)}catch(error){console.error('Self-check feedback could not render; advancing safely.',error)}
+};
+lookupPick=function(r,c){
+  if(busy||stageResult!==null)return;
+  const stage=activeStages()[stageIndex],valid=stage.correctCells||[stage.correct],ok=valid.some(cell=>cell[0]===r&&cell[1]===c);
+  stagePick=[r,c];
+  // Use the accepted cell as the green-highlighted answer on the feedback screen.
+  if(ok)stage.correct=[r,c];
+  finishStage(ok)
+};
+finishStage=function(ok){
+  if(busy||stageResult!==null)return;
+  const stages=activeStages();
+  stageResult=ok;playFeedbackSound(ok);if(!ok)stageBad=true;if(mode==='random')record(ok);
+  if(ok){
+    busy=true;
+    const token=++transition;
+    setTimeout(()=>{if(token===transition)advanceStage()},850);
+    try{renderInteractive();M.querySelectorAll('button').forEach(button=>button.disabled=true);celebrate(false,tr('Great job!','真棒！','真棒！'))}catch(error){console.error('Interactive feedback could not render; advancing safely.',error)}
+  }else if(stages[stageIndex].kind==='self')advanceStage();
+  else renderInteractive()
+};
 function centerXBars(root=M){
   const nodes=[];
   if(root.nodeType===Node.TEXT_NODE&&root.nodeValue.includes('x̄'))nodes.push(root);
@@ -7646,6 +7692,21 @@ window.addEventListener('firebase-stats-updated',()=>{if(mode==='leaderboard')re
 
 const lessonMigration=[[[[0,2]],[[1,4]],[[2,3]],[[3,4]],[[4,5]],[[5,6],[6,3]],[[7,8]],[[8,6]],[[9,3]],[[10,6],[11,5]],[[12,4]],[[13,6]]],[[[0,3]],[[1,6],[2,5]],[[3,4]],[[4,6],[5,4]],[[6,6],[7,6],[8,2]],[[9,6],[10,3]],[[11,6],[12,4]]],[[[0,2]],[[1,2]],[[2,4]],[[3,4]],[[4,5]],[[5,4]],[[6,2]]],[[[0,6]],[[1,5]],[[2,7]],[[3,4],[4,3]]],[[[0,4]],[[1,3]]],[[[0,3]],[[1,2]]],[[[0,6],[1,4]],[[2,4]],[[3,1]]],[[[0,2]],[[1,1]],[[2,1]]],[[[0,2]],[[1,2]],[[2,1]]],[[[0,22]],[[1,4]]]];
 function migrateLessons(){if(state.lessonLayout===21)return;const previous=state.subDone||{},next={};lessonMigration.forEach((unit,i)=>unit.forEach((group,j)=>{if(group.every(([k])=>hasOwn(previous,i+':'+k))){const total=group.reduce((s,[k,n])=>s+n,0);next[i+':'+j]=Math.round(group.reduce((s,[k,n])=>s+Number(previous[i+':'+k])*n,0)/total)}}));state.previousLessonResults=previous;state.subDone=next;state.lessonLayout=21;}
+const aboutPageWithoutRoute=aboutPage;
+aboutPage=function(){mode='about';return aboutPageWithoutRoute()};
+document.getElementById('lang').onchange=e=>{
+  const currentMode=mode,scrollBeforeChange=window.scrollY,responseValue=document.getElementById('response')?.value;
+  L=+e.target.value;state.lang=L;save();
+  if(queue.length&&pos<queue.length&&M.querySelector('.track')){
+    render();
+    if(responseValue!==undefined&&document.getElementById('response'))document.getElementById('response').value=responseValue;
+  }else if(currentMode==='leaderboard')leaderboard();
+  else if(currentMode==='about')aboutPage();
+  else if(currentMode==='randomMenu')randomMenu();
+  else if(currentMode==='randomResult')randomComplete();
+  else{mapScroll=scrollBeforeChange;home();return}
+  requestAnimationFrame(()=>window.scrollTo(0,scrollBeforeChange));
+};
 let profiles=Object.create(null);try{Object.assign(profiles,JSON.parse(localStorage.getItem('statsAdventureV21Profiles')||localStorage.getItem('statsAdventureProfiles')||'{}'))}catch(e){}
 let active;try{active=localStorage.getItem('statsAdventureV21Active')||localStorage.getItem('statsAdventureActive')}catch(e){}if(active&&profiles[active]){state=profiles[active];L=state.lang||0;document.getElementById('lang').value=L;migrateLessons();home()}else{try{Object.assign(state,JSON.parse(localStorage.getItem('statsAdventureV21Guest')||localStorage.getItem('statsAdventureGuest')||'{}'))}catch(e){}L=state.lang||0;document.getElementById('lang').value=L;migrateLessons();home()}</script>
 <script type="module">
@@ -7669,6 +7730,6 @@ try{
 <style>
 .leaderboard-intro{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 16px}.leaderboard-mascot{position:static;width:132px;flex:0 0 132px;margin:0;line-height:0}.leaderboard-mascot .trophy-prop{display:none}.visitor-bubble{position:relative;max-width:250px;padding:13px 16px;border:2px solid #dfd0ef;border-radius:18px;background:#fff;color:#6d479c;font-size:15px;font-weight:800;line-height:1.45;box-shadow:0 4px 0 #d6c3e8}.visitor-bubble:before{content:'';position:absolute;left:-11px;bottom:22px;width:18px;height:18px;background:#fff;border-left:2px solid #dfd0ef;border-bottom:2px solid #dfd0ef;transform:rotate(45deg)}.visitor-bubble strong{font-size:20px;color:#5f3991}.score-submit-row{display:grid;gap:10px}.score-submit input{width:100%;min-width:0;padding:14px 13px}.score-submit button{width:100%}@media(max-width:520px){.leaderboard-intro{align-items:flex-end;gap:8px}.leaderboard-mascot{width:104px;flex-basis:104px}.visitor-bubble{max-width:210px;padding:11px 13px;font-size:13px}.visitor-bubble strong{font-size:18px}}
 .bubble-stack{display:grid;gap:10px}.bubble-stack .visitor-bubble{max-width:290px}.bubble-stack .visitor-bubble:before{bottom:18px}.quiz-hint-bubble{display:flex;align-items:center;gap:8px;color:#756b7d;font-size:13px}.random-quiz-icon{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:#eaf7ff;color:#168bc3}.random-quiz-icon svg{width:19px;height:19px}.leaderboard-row:nth-child(1) .rank,.leaderboard-row:nth-child(2) .rank,.leaderboard-row:nth-child(3) .rank{display:inline-grid;place-items:center;width:28px;height:28px;font-size:21px;line-height:1}@media(max-width:520px){.bubble-stack{gap:8px}.bubble-stack .visitor-bubble{max-width:220px}.quiz-hint-bubble{font-size:12px}.random-quiz-icon{flex-basis:25px;width:25px;height:25px}.random-quiz-icon svg{width:17px;height:17px}}
-.previous-answer-wrap{display:flex;justify-content:flex-end;gap:5px;min-height:32px}.previous-answer-toggle.previous-answer-icon,.quiziris+.previous-answer-wrap .previous-answer-toggle.previous-answer-icon,.question-report-icon,.quiziris+.previous-answer-wrap .question-report-icon{display:inline-grid;place-items:center;width:32px;height:32px;min-height:32px;padding:0;border-width:1px;border-bottom-width:3px;border-radius:50%;font-size:16px;line-height:1;box-shadow:none}.question-report-icon,.quiziris+.previous-answer-wrap .question-report-icon{background:#fff5f3;border-color:#e8aaa2;color:#bd554c;pointer-events:auto}.report-modal{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px;background:rgba(55,40,61,.42)}.report-card{position:relative;width:min(420px,100%);padding:22px;border:2px solid #dfd0e9;border-radius:22px;background:#fffdf9;box-shadow:0 12px 36px rgba(58,40,65,.22)}.report-card h2{margin:0 36px 8px 0}.report-card p{margin:4px 0 12px;color:#796d80}.report-close{position:absolute;top:10px;right:10px;width:34px;height:34px;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;color:#8b7b91;font-size:28px}.report-choice{display:flex;align-items:center;gap:9px;margin:8px 0;padding:10px 12px;border:1px solid #e7ddea;border-radius:12px;background:#fff;font-weight:750}.report-choice input{width:18px;height:18px;accent-color:#8a68ba}.report-card textarea{min-height:76px;margin:6px 0 10px}.report-submit{width:100%}.report-status{min-height:22px;margin-top:8px;text-align:center;color:#b14b45;font-size:14px}.report-status.success{color:#3c8d35}.celebration i{display:block;width:14px;height:20px;animation-duration:2.05s;animation-timing-function:linear;will-change:transform}.celebration:not(.big){z-index:99999}@media(max-width:580px){.lookup-grid{font-size:8px}.lookup-grid th{font-size:8px}.lookup-grid button{font-size:8px;letter-spacing:-.04em}}@media(max-width:420px){.lookup-grid{border-spacing:1px;font-size:7px}.lookup-grid th{font-size:7px;padding:5px 0}.lookup-grid button{font-size:7px;min-height:31px;padding:1px 0;border-radius:4px}}@media(prefers-reduced-motion:reduce){.celebration i{display:block!important;animation:fall 1.3s var(--d) linear both!important}}
+.previous-answer-wrap{display:flex;justify-content:flex-end;gap:5px;min-height:32px}.previous-answer-toggle.previous-answer-icon,.quiziris+.previous-answer-wrap .previous-answer-toggle.previous-answer-icon,.question-report-icon,.quiziris+.previous-answer-wrap .question-report-icon{display:inline-grid;place-items:center;width:32px;height:32px;min-height:32px;padding:0;border-width:1px;border-bottom-width:3px;border-radius:50%;font-size:16px;line-height:1;box-shadow:none}.question-report-icon,.quiziris+.previous-answer-wrap .question-report-icon{background:#fff5f3;border-color:#e8aaa2;color:#bd554c;pointer-events:auto}.report-modal{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px;background:rgba(55,40,61,.42)}.report-card{position:relative;width:min(420px,100%);padding:22px;border:2px solid #dfd0e9;border-radius:22px;background:#fffdf9;box-shadow:0 12px 36px rgba(58,40,65,.22)}.report-card h2{margin:0 36px 8px 0}.report-card p{margin:4px 0 12px;color:#796d80}.report-close{position:absolute;top:10px;right:10px;width:34px;height:34px;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;color:#8b7b91;font-size:28px}.report-choice{display:flex;align-items:center;gap:9px;margin:8px 0;padding:10px 12px;border:1px solid #e7ddea;border-radius:12px;background:#fff;font-weight:750}.report-choice input{width:18px;height:18px;accent-color:#8a68ba}.report-card textarea{min-height:76px;margin:6px 0 10px}.report-submit{width:100%}.report-status{min-height:22px;margin-top:8px;text-align:center;color:#b14b45;font-size:14px}.report-status.success{color:#3c8d35}.celebration i{display:block;width:14px;height:20px;animation-duration:2.05s;animation-timing-function:linear;will-change:transform}.celebration:not(.big){z-index:99999}.random-result-time{margin-top:5px;color:#786b82;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.leaderboard-row .rank{display:inline-grid!important;place-items:center;justify-self:center;width:30px!important;height:30px!important;font-size:16px!important;line-height:1!important;text-align:center;font-variant-numeric:tabular-nums}.leaderboard-row:nth-child(-n+3) .rank{font-size:21px!important}@media(max-width:580px){.lookup-grid{font-size:8px}.lookup-grid th{font-size:8px}.lookup-grid button{font-size:8px;letter-spacing:-.04em}}@media(max-width:420px){.lookup-grid{border-spacing:1px;font-size:7px}.lookup-grid th{font-size:7px;padding:5px 0}.lookup-grid button{font-size:7px;min-height:31px;padding:1px 0;border-radius:4px}}@media(prefers-reduced-motion:reduce){.celebration i{display:block!important;animation:fall 1.3s var(--d) linear both!important}}
 </style>
 </html>
