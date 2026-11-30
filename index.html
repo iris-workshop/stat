@@ -1602,9 +1602,9 @@ const interactiveCards={
     {
       "kind": "table",
       "prompt": [
-        "99% confidence interval: n = 20, df = 19. Find the positive critical t (two-tailed α = .01).",
-        "99% 置信區間：n = 20，df = 19。找出正的臨界 t 值（雙尾 α = .01）。",
-        "99% 置信区间：n = 20，df = 19。找出正的临界 t 值（双尾 α = .01）。"
+        "99% confidence interval: n = 20, df = 19. The total α is 0.01, so one tail is α/2 = 0.005. Use the one-tailed t table to find the positive critical t.",
+        "99% 置信區間：n = 20，df = 19。總 α = 0.01，所以單尾為 α/2 = 0.005。請用單尾 t 表找出正的臨界 t 值。",
+        "99% 置信区间：n = 20，df = 19。总 α = 0.01，所以单尾为 α/2 = 0.005。请用单尾 t 表找出正的临界 t 值。"
       ],
       "axis": "df",
       "rows": [
@@ -1613,10 +1613,10 @@ const interactiveCards={
         "20"
       ],
       "cols": [
-        "0.10",
         "0.05",
-        "0.02",
-        "0.01"
+        "0.025",
+        "0.01",
+        "0.005"
       ],
       "cells": [
         [
@@ -1643,11 +1643,11 @@ const interactiveCards={
         3
       ],
       "note": [
-        "Column headings: total two-tailed α.",
-        "欄標題：雙尾顯著水平 α（兩尾合計）。",
-        "列标题：双尾显著性水平 α（两尾合计）。"
+        "Column headings: one-tailed significance level α.",
+        "欄標題：單尾顯著水平 α。",
+        "列标题：单尾显著性水平 α。"
       ],
-      "result": "df = 19, α = 0.01 → t = 2.861"
+      "result": "df = 19, one-tailed α = 0.005 → t = 2.861"
     },
     {
       "kind": "choice",
@@ -1688,9 +1688,9 @@ const interactiveCards={
     {
       "kind": "choice",
       "prompt": [
-        "Which confidence interval is correct?",
-        "哪個置信區間正確？",
-        "哪个置信区间正确？"
+        "From Step 1, the critical value is t = 2.861. Which confidence interval is correct?",
+        "根據步驟 1，臨界值 t = 2.861。哪個置信區間正確？",
+        "根据步骤 1，临界值 t = 2.861。哪个置信区间正确？"
       ],
       "options": [
         [
@@ -1876,9 +1876,9 @@ const interactiveCards={
     {
       "kind": "table",
       "prompt": [
-        "97% confidence interval: half of 0.97 is 0.485. Find the cell closest to 0.4850; combine the row and column headings to obtain |Z|.",
-        "97% 置信區間：0.97 的一半為 0.485。 點選最接近 0.4850 的數值，再由列及欄標題找出 |Z|。",
-        "97% 置信区间：0.97 的一半为 0.485。 点击最接近 0.4850 的数值，再由行及列标题找出 |Z|。"
+        "How should the Z table be used for a 97% confidence interval?",
+        "97% 置信區間如何找 Z 表？",
+        "97% 置信区间如何找Z表？"
       ],
       "axis": "|Z|",
       "rows": [
@@ -1941,9 +1941,9 @@ const interactiveCards={
         7
       ],
       "note": [
-        "Area between 0 and |Z| (not cumulative probability).",
-        "0 至 |Z| 之間的面積（並非累積概率）。",
-        "0 至 |Z| 之间的面积（并非累积概率）。"
+        "(Not a cumulative probability table.)",
+        "（並非累積概率表）。",
+        "（并非累积概率表）。"
       ],
       "result": "2.1 + 0.07 = 2.17 → 0.4850"
     },
@@ -7601,10 +7601,11 @@ ${stageContextVisual(i,j,a,stages,d)}<section class="interactive-stage">${stages
 bank[2][19].q='The data are sorted from smallest to largest: 1, 3, 3, 4, 4, 5, 6, 6, 9. Find the range and interquartile range.';
 localized['2:19'][0].q='資料已由小至大排序：1、3、3、4、4、5、6、6、9。求全距與四分位距。';
 localized['2:19'][1].q='数据已从小到大排序：1、3、3、4、4、5、6、6、9。求极差与四分位距。';
+bank[9][9].q='There are about 20,000 students in the university. A professor has estimated their preferences on doing part-time jobs with a sample of 1,000 randomly selected students. In this example, the 20,000 students are a __________ and the 1,000 randomly selected students are a __________.';
 bank[1][57]={q:'A student scores at the 85th percentile. Which statement is correct?',a:'About 85% scored lower and about 15% scored higher\nThe 85th percentile places about 85% of observations below and 15% above, ignoring ties.',o:['About 85% scored lower and about 15% scored higher','About 15% scored lower and about 85% scored higher','Exactly 85% received the same score','The percentile gives no information about relative position']};
 localized['1:57']=[
-  {q:'一名學生的成績位於第85百分位。哪個敘述正確？',a:'約85%的人得分較低，約15%的人得分較高\n第85百分位表示約85%的觀測值低於該位置、約15%高於該位置；同分情況除外。',o:['約85%的人得分較低，約15%的人得分較高','約15%的人得分較低，約85%的人得分較高','恰好85%的人取得相同分數','百分位不能說明相對位置']},
-  {q:'一名学生的成绩位于第85百分位。哪个说法正确？',a:'约85%的人得分较低，约15%的人得分较高\n第85百分位表示约85%的观测值低于该位置、约15%高于该位置；同分情况除外。',o:['约85%的人得分较低，约15%的人得分较高','约15%的人得分较低，约85%的人得分较高','恰好85%的人取得相同分数','百分位不能说明相对位置']}
+  {q:'一名學生的成績位於第85百分位。哪個敘述正確？',a:'約85%的學生成績低於這名學生，約15%的學生成績高於這名學生\n第85百分位表示約85%的觀測值低於這名學生的成績、約15%高於這名學生的成績；同分情況除外。',o:['約85%的學生成績低於這名學生，約15%的學生成績高於這名學生','約15%的學生成績低於這名學生，約85%的學生成績高於這名學生','恰好85%的學生與這名學生成績相同','百分位不能說明這名學生的相對位置']},
+  {q:'一名学生的成绩位于第85百分位。哪个说法正确？',a:'约85%的学生成绩低于这名学生，约15%的学生成绩高于这名学生\n第85百分位表示约85%的观测值低于这名学生的成绩、约15%高于这名学生的成绩；同分情况除外。',o:['约85%的学生成绩低于这名学生，约15%的学生成绩高于这名学生','约15%的学生成绩低于这名学生，约85%的学生成绩高于这名学生','恰好85%的学生与这名学生成绩相同','百分位不能说明这名学生的相对位置']}
 ];
 bank[2][13].a='[75, 165]\nChebyshev\'s theorem states that at least 1−1/k² of observations lie within k standard deviations of the mean. Since 88.9%≈1−1/3², k=3, so 120±3(15)=[75,165].';
 localized['2:13'][0].a='[75, 165]\n切比雪夫定理指出：至少有1−1/k²的觀測值位於平均數上下k個標準差內。因為88.9%≈1−1/3²，所以k＝3，區間為120±3(15)＝[75,165]。';
