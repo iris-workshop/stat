@@ -7538,6 +7538,17 @@ interactiveCards['7:3'].splice(1,0,{
 });
 /* Keep the two blanks visible in the English alpha-level question. */
 for(const unit of bank)for(const question of unit)if(question.q.startsWith('A alpha level of 0.05 means that'))question.q='An alpha level of 0.05 means that the decision to __________ the null hypothesis has a __________ in 100 chance of being incorrect.';
+/* Merge Chapter 9's first two lessons into one ANOVA Table lesson. */
+units[8]=[
+  {n:['ANOVA Table','ANOVA 表','ANOVA 表'],ids:[...units[8][0].ids,...units[8][1].ids]},
+  units[8][2]
+];
+/* The final challenge decision step must be answerable without going back. */
+interactiveCards['9:25'][interactiveCards['9:25'].length-1].prompt=[
+  'F statistic = 5.12 and F critical = 3.89. What is the decision?',
+  'F statistic（F統計量）＝5.12，F critical（F臨界值）＝3.89。應作出甚麼決策？',
+  'F statistic（F统计量）＝5.12，F critical（F临界值）＝3.89。应作出什么决策？'
+];
 /* Every Z lookup uses the same one-tail table showing area from 0 to |Z|. */
 Object.values(interactiveCards).forEach(stages=>stages.forEach(stage=>{
   if(stage.kind!=='table'||stage.axis!=='|Z|')return;
@@ -7691,7 +7702,20 @@ decorateFeedbackIcons();
 window.addEventListener('firebase-stats-updated',()=>{if(mode==='leaderboard')renderLeaderboardData()});
 
 const lessonMigration=[[[[0,2]],[[1,4]],[[2,3]],[[3,4]],[[4,5]],[[5,6],[6,3]],[[7,8]],[[8,6]],[[9,3]],[[10,6],[11,5]],[[12,4]],[[13,6]]],[[[0,3]],[[1,6],[2,5]],[[3,4]],[[4,6],[5,4]],[[6,6],[7,6],[8,2]],[[9,6],[10,3]],[[11,6],[12,4]]],[[[0,2]],[[1,2]],[[2,4]],[[3,4]],[[4,5]],[[5,4]],[[6,2]]],[[[0,6]],[[1,5]],[[2,7]],[[3,4],[4,3]]],[[[0,4]],[[1,3]]],[[[0,3]],[[1,2]]],[[[0,6],[1,4]],[[2,4]],[[3,1]]],[[[0,2]],[[1,1]],[[2,1]]],[[[0,2]],[[1,2]],[[2,1]]],[[[0,22]],[[1,4]]]];
-function migrateLessons(){if(state.lessonLayout===21)return;const previous=state.subDone||{},next={};lessonMigration.forEach((unit,i)=>unit.forEach((group,j)=>{if(group.every(([k])=>hasOwn(previous,i+':'+k))){const total=group.reduce((s,[k,n])=>s+n,0);next[i+':'+j]=Math.round(group.reduce((s,[k,n])=>s+Number(previous[i+':'+k])*n,0)/total)}}));state.previousLessonResults=previous;state.subDone=next;state.lessonLayout=21;}
+function migrateLessons(){
+  if(state.lessonLayout===22)return;
+  if(state.lessonLayout===21){
+    const previous=state.subDone||{},next={...previous};
+    const firstDone=hasOwn(previous,'8:0'),secondDone=hasOwn(previous,'8:1');
+    delete next['8:0'];delete next['8:1'];delete next['8:2'];
+    if(firstDone&&secondDone)next['8:0']=Math.round((Number(previous['8:0'])*11+Number(previous['8:1'])*2)/13);
+    if(hasOwn(previous,'8:2'))next['8:1']=previous['8:2'];
+    state.previousLessonResults=previous;state.subDone=next;state.lessonLayout=22;return;
+  }
+  const previous=state.subDone||{},next={};
+  lessonMigration.forEach((unit,i)=>unit.forEach((group,j)=>{if(group.every(([k])=>hasOwn(previous,i+':'+k))){const total=group.reduce((s,[k,n])=>s+n,0);next[i+':'+j]=Math.round(group.reduce((s,[k,n])=>s+Number(previous[i+':'+k])*n,0)/total)}}));
+  state.previousLessonResults=previous;state.subDone=next;state.lessonLayout=21;migrateLessons();
+}
 const aboutPageWithoutRoute=aboutPage;
 aboutPage=function(){mode='about';return aboutPageWithoutRoute()};
 document.getElementById('lang').onchange=e=>{
