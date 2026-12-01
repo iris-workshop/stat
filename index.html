@@ -7560,6 +7560,172 @@ Object.values(interactiveCards).forEach(stages=>stages.forEach(stage=>{
   const notes=stage.note||['','',''];
   stage.note=labels.map((label,lang)=>String(notes[lang]||'').includes(label.split(':')[0])?notes[lang]:label+(notes[lang]?' '+notes[lang]:''));
 }));
+/* Keep one shared stem while splitting each Chebyshev calculation into small steps. */
+interactiveCards['2:12']=[
+  {
+    kind:'choice',
+    context:[
+      "A data set has a mean of 50 and a standard deviation of 6. According to Chebyshev's theorem, at least what proportion of the data lies between 38 and 62?",
+      '某資料集的平均數為50，標準差為6。根據切比雪夫定理，至少多少比例的資料位於38至62之間？',
+      '某数据集的均值为50，标准差为6。根据切比雪夫定理，至少多少比例的数据位于38至62之间？'
+    ],
+    prompt:[
+      'The distance from the mean to either endpoint is 12. What is k?',
+      '平均數與任一端點相距12。k是多少？',
+      '均值与任一端点相距12。k是多少？'
+    ],
+    options:[
+      ['k=12÷6=2','k＝12÷6＝2','k＝12÷6＝2'],
+      ['k=24÷6=4','k＝24÷6＝4','k＝24÷6＝4'],
+      ['k=6÷12=0.5','k＝6÷12＝0.5','k＝6÷12＝0.5'],
+      ['k=62−38=24','k＝62−38＝24','k＝62−38＝24']
+    ],
+    correct:0,
+    explanation:[
+      'Each endpoint is 12 units from the mean, so k=12÷6=2 standard deviations.',
+      '每個端點與平均數相距12，因此k＝12÷6＝2個標準差。',
+      '每个端点与均值相距12，因此k＝12÷6＝2个标准差。'
+    ],
+    singleColumn:true
+  },
+  {
+    kind:'choice',
+    context:[
+      "A data set has a mean of 50 and a standard deviation of 6. According to Chebyshev's theorem, at least what proportion of the data lies between 38 and 62?",
+      '某資料集的平均數為50，標準差為6。根據切比雪夫定理，至少多少比例的資料位於38至62之間？',
+      '某数据集的均值为50，标准差为6。根据切比雪夫定理，至少多少比例的数据位于38至62之间？'
+    ],
+    prompt:[
+      "From the previous step, k=2. According to Chebyshev's theorem, what is the minimum proportion?",
+      '根據上一小題，k＝2。按切比雪夫定理，最低比例是多少？',
+      '根据上一小题，k＝2。按切比雪夫定理，最低比例是多少？'
+    ],
+    options:[['75%','75%','75%'],['68%','68%','68%'],['50%','50%','50%'],['95%','95%','95%']],
+    correct:0,
+    explanation:[
+      'At least 1−1/k²=1−1/2²=75% of the data lie within two standard deviations of the mean.',
+      '至少有1−1/k²＝1−1/2²＝75%的資料位於平均數上下兩個標準差內。',
+      '至少有1−1/k²＝1−1/2²＝75%的数据位于均值上下两个标准差内。'
+    ]
+  }
+];
+
+interactiveCards['2:13']=[
+  {
+    kind:'choice',
+    context:[
+      'A distribution has a mean of 120 and a standard deviation of 15. Within what interval do at least about 88.9% of the observations lie?',
+      '某分佈的平均數為120，標準差為15。至少約88.9%的觀測值位於哪個區間？',
+      '某分布的均值为120，标准差为15。至少约88.9%的观测值位于哪个区间？'
+    ],
+    prompt:[
+      "According to Chebyshev's theorem, what is k?",
+      '根據切比雪夫定理，k是多少？',
+      '根据切比雪夫定理，k是多少？'
+    ],
+    options:[
+      ['1−1/k²≈0.889 → 1/k²≈0.111≈1/9 → k²≈9 → k≈3','1−1/k²≈0.889 → 1/k²≈0.111≈1/9 → k²≈9 → k≈3','1−1/k²≈0.889 → 1/k²≈0.111≈1/9 → k²≈9 → k≈3'],
+      ['1−1/k≈0.889 → 1/k≈0.111≈1/9 → k≈9','1−1/k≈0.889 → 1/k≈0.111≈1/9 → k≈9','1−1/k≈0.889 → 1/k≈0.111≈1/9 → k≈9'],
+      ['1/k²≈0.889 → k²≈1/0.889 → k≈1.06','1/k²≈0.889 → k²≈1/0.889 → k≈1.06','1/k²≈0.889 → k²≈1/0.889 → k≈1.06'],
+      ['k≈1−0.889≈0.111','k≈1−0.889≈0.111','k≈1−0.889≈0.111']
+    ],
+    correct:0,
+    explanation:[
+      '1−1/k²≈0.889, so 1/k²≈0.111≈1/9. Therefore k²≈9 and k=3.',
+      '1−1/k²≈0.889，所以1/k²≈0.111≈1/9，因此k²≈9，k＝3。',
+      '1−1/k²≈0.889，所以1/k²≈0.111≈1/9，因此k²≈9，k＝3。'
+    ],
+    singleColumn:true
+  },
+  {
+    kind:'choice',
+    context:[
+      'A distribution has a mean of 120 and a standard deviation of 15. Within what interval do at least about 88.9% of the observations lie?',
+      '某分佈的平均數為120，標準差為15。至少約88.9%的觀測值位於哪個區間？',
+      '某分布的均值为120，标准差为15。至少约88.9%的观测值位于哪个区间？'
+    ],
+    prompt:['From the previous step, k=3. What is the interval?','根據上一小題，k＝3。觀測值位於哪個區間？','根据上一小题，k＝3。观测值位于哪个区间？'],
+    options:[
+      ['μ±3σ = 120±3×15 = [75, 165]','μ±3σ＝120±3×15＝[75, 165]','μ±3σ＝120±3×15＝[75, 165]'],
+      ['μ±2σ = 120±2×15 = [90, 150]','μ±2σ＝120±2×15＝[90, 150]','μ±2σ＝120±2×15＝[90, 150]'],
+      ['μ±1σ = 120±15 = [105, 135]','μ±1σ＝120±15＝[105, 135]','μ±1σ＝120±15＝[105, 135]'],
+      ['μ±4σ = 120±4×15 = [60, 180]','μ±4σ＝120±4×15＝[60, 180]','μ±4σ＝120±4×15＝[60, 180]']
+    ],
+    correct:0,
+    explanation:[
+      'With k=3, the interval is μ±kσ=120±3×15=[75,165].',
+      '已知k＝3，區間為μ±kσ＝120±3×15＝[75,165]。',
+      '已知k＝3，区间为μ±kσ＝120±3×15＝[75,165]。'
+    ],
+    singleColumn:true
+  }
+];
+
+/* Put each of parts a, b and c in its own step while keeping one shared stem. */
+interactiveCards['2:21'].forEach((stage,index)=>{
+  stage.context=[
+    "Consider a sample with a mean of 50 and a standard deviation of 6. Use Chebyshev's theorem to determine the percentage of the data within each range.",
+    '考慮一個平均數為50、標準差為6的樣本。使用切比雪夫定理求各區間內資料的最低百分比。',
+    '考虑一个均值为50、标准差为6的样本。使用切比雪夫定理求各区间内数据的最低百分比。'
+  ];
+  stage.prompt=[
+    [`a. At least what percentage lies between 38 and 62?`,`a. 38至62之間至少有多少百分比？`,`a. 38至62之间至少有多少百分比？`],
+    [`b. At least what percentage lies between 35 and 65?`,`b. 35至65之間至少有多少百分比？`,`b. 35至65之间至少有多少百分比？`],
+    [`c. At least what percentage lies between 32 and 68?`,`c. 32至68之間至少有多少百分比？`,`c. 32至68之间至少有多少百分比？`]
+  ][index];
+});
+
+/* Treat the programme-code exercise as three separate learning checks. */
+interactiveCards['0:17']=[
+  {
+    kind:'choice',
+    context:[
+      "A survey codes students' programmes as 1 = Psychology, 2 = Politics and 3 = Social Studies.",
+      '調查將學生專業編碼為1＝心理學、2＝政治學、3＝社會研究。',
+      '调查将学生专业编码为1＝心理学、2＝政治学、3＝社会研究。'
+    ],
+    prompt:['Is the variable qualitative or quantitative?','這是定性還是定量變量？','这是定性还是定量变量？'],
+    options:[['Qualitative','定性','定性'],['Quantitative','定量','定量']],
+    correct:0,
+    explanation:[
+      'The numbers are labels for programme categories, not measured amounts, so the variable is qualitative.',
+      '數字只是專業類別的標籤，並非量度所得的數量，所以這是定性變量。',
+      '数字只是专业类别的标签，并非测量所得的数量，所以这是定性变量。'
+    ]
+  },
+  {
+    kind:'choice',
+    context:[
+      "A survey codes students' programmes as 1 = Psychology, 2 = Politics and 3 = Social Studies.",
+      '調查將學生專業編碼為1＝心理學、2＝政治學、3＝社會研究。',
+      '调查将学生专业编码为1＝心理学、2＝政治学、3＝社会研究。'
+    ],
+    prompt:['What is the level of measurement?','測量尺度是甚麼？','测量尺度是什么？'],
+    options:[['Nominal','名義尺度','定类尺度'],['Ordinal','順序尺度','定序尺度'],['Interval-ratio','等距／比率尺度','等距／比率尺度']],
+    correct:0,
+    explanation:[
+      'Programme categories have no natural order, so the level of measurement is nominal.',
+      '不同專業類別沒有自然次序，所以屬於名義尺度。',
+      '不同专业类别没有自然顺序，所以属于定类尺度。'
+    ]
+  },
+  {
+    kind:'choice',
+    context:[
+      "A survey codes students' programmes as 1 = Psychology, 2 = Politics and 3 = Social Studies.",
+      '調查將學生專業編碼為1＝心理學、2＝政治學、3＝社會研究。',
+      '调查将学生专业编码为1＝心理学、2＝政治学、3＝社会研究。'
+    ],
+    prompt:['Can we say that code 3 is greater than code 1?','可以說編碼3大於編碼1嗎？','可以说编码3大于编码1吗？'],
+    options:[['No','不可以','不可以'],['Yes','可以','可以']],
+    correct:0,
+    explanation:[
+      'No. Codes 1, 2 and 3 identify categories only; their numerical size does not rank the programmes.',
+      '不可以。編碼1、2、3只用來識別類別；數字大小不代表專業的高低次序。',
+      '不可以。编码1、2、3只用于识别类别；数字大小不代表专业的高低顺序。'
+    ]
+  }
+];
 let stageIndex=0,stageBad=false,stageResult=null,stagePick=null,tileOrder=[],tilePool=[],choiceOrder=[],selfDraft='',reviewReturnStage=null,questionReviewReturn=null;
 const homeWithoutReview=home;home=function(){questionReviewReturn=null;reviewReturnStage=null;return homeWithoutReview()};
 function questionReportButton(){const label=tr('Report a problem','回報題目問題','报告题目问题');return `<button class="question-report-icon" aria-label="${label}" title="${label}" onclick="openQuestionReport()">⚑</button>`}
@@ -7577,16 +7743,43 @@ function openQuestionReport(){closeQuestionReport();const data=currentQuestionRe
 async function submitQuestionReport(){const data=currentQuestionReportData(),modal=document.getElementById('questionReportModal'),button=document.getElementById('reportSubmit'),status=document.getElementById('reportStatus'),type=modal?.querySelector('input[name="reportType"]:checked')?.value,note=document.getElementById('reportNote')?.value||'';if(!data||!button||!status)return;if(!window.statsFirebase){status.textContent=tr('Still connecting. Please try again in a moment.','仍在連線，請稍後再試。','仍在连接，请稍后再试。');return}button.disabled=true;status.textContent=tr('Sending…','正在提交…','正在提交…');try{await window.statsFirebase.submitReport({...data,type,note,language:L});status.className='report-status success';status.textContent=tr('Thank you! Your report has been received.','謝謝！已收到你的回報。','谢谢！已收到你的报告。');setTimeout(closeQuestionReport,1200)}catch(e){button.disabled=false;status.textContent=tr('Could not send. Please try again.','提交失敗，請再試一次。','提交失败，请再试一次。')}}
 openPreviousQuestion=function(){
   if(pos<1||questionReviewReturn!==null)return;
-  transition++;busy=false;questionReviewReturn={pos,stageIndex};reviewReturnStage=null;pos--;selected=-1;reveal=true;
+  transition++;busy=false;questionReviewReturn={
+    pos,stageIndex,stageBad,stageResult,
+    stagePick:Array.isArray(stagePick)?[...stagePick]:stagePick,
+    tileOrder:[...tileOrder],tilePool:tilePool.map(v=>({...v})),choiceOrder:[...choiceOrder],selfDraft,
+    selected,reveal,options:options.map(v=>({...v}))
+  };reviewReturnStage=null;pos--;selected=-1;reveal=true;
   const stages=activeStages();
   if(stages){stageIndex=stages.length-1;initStage();const a=stages[stageIndex];stageResult=true;if(a.kind==='choice')stagePick=a.correct;else if(a.kind==='table')stagePick=[...a.correct];else if(a.kind==='tile'){const used=new Set();tileOrder=a.tokens.map(token=>{const k=tilePool.findIndex((v,i)=>!used.has(i)&&v.v===token);if(k>=0)used.add(k);return k})}renderInteractive();return}
   const [i,j]=queue[pos],q=bank[i][j],key=q.o.indexOf(q.a.split('\n')[0]);options=q.o.map((value,k)=>({s:value,k}));selected=options.findIndex(o=>o.k===key);render();
+};
+returnFromPreviousQuestion=function(){
+  if(questionReviewReturn===null)return;
+  const target=questionReviewReturn;questionReviewReturn=null;pos=target.pos;stageIndex=target.stageIndex;stageBad=target.stageBad;stageResult=target.stageResult;
+  stagePick=Array.isArray(target.stagePick)?[...target.stagePick]:target.stagePick;tileOrder=[...target.tileOrder];tilePool=target.tilePool.map(v=>({...v}));choiceOrder=[...target.choiceOrder];selfDraft=target.selfDraft;
+  selected=target.selected;reveal=target.reveal;options=target.options.map(v=>({...v}));busy=false;
+  if(activeStages())renderInteractive();else render();
+};
+openPreviousStage=function(){
+  if(reviewReturnStage!==null||stageIndex<1)return;
+  busy=false;reviewReturnStage={stageIndex,stageBad,stageResult,stagePick:Array.isArray(stagePick)?[...stagePick]:stagePick,tileOrder:[...tileOrder],tilePool:tilePool.map(v=>({...v})),choiceOrder:[...choiceOrder],selfDraft,reveal};
+  stageIndex--;reveal=true;initStage();const a=activeStages()?.[stageIndex];stageResult=true;
+  if(a?.kind==='choice')stagePick=a.correct;else if(a?.kind==='table')stagePick=[...a.correct];else if(a?.kind==='tile'){const used=new Set();tileOrder=a.tokens.map(token=>{const k=tilePool.findIndex((v,i)=>!used.has(i)&&v.v===token);if(k>=0)used.add(k);return k})}
+  renderInteractive();
+};
+returnFromPreviousStage=function(){
+  if(reviewReturnStage===null)return;
+  const target=reviewReturnStage;reviewReturnStage=null;stageIndex=target.stageIndex;stageBad=target.stageBad;stageResult=target.stageResult;
+  stagePick=Array.isArray(target.stagePick)?[...target.stagePick]:target.stagePick;tileOrder=[...target.tileOrder];tilePool=target.tilePool.map(v=>({...v}));choiceOrder=[...target.choiceOrder];selfDraft=target.selfDraft;reveal=target.reveal;busy=false;renderInteractive();
 };
 function activeStages(){return queue[pos]?interactiveCards[queue[pos].join(':')]:null}function resetInteractive(){stageIndex=0;stageBad=false;reviewReturnStage=null;initStage()}function initStage(){stageResult=null;stagePick=null;tileOrder=[];tilePool=[];choiceOrder=[];selfDraft='';const a=activeStages()?.[stageIndex];if(a?.kind==='choice'){choiceOrder=a.options.map((_,k)=>k);for(let k=choiceOrder.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[choiceOrder[k],choiceOrder[j]]=[choiceOrder[j],choiceOrder[k]]}}if(a?.kind==='tile'){tilePool=[...a.tokens,...a.extra].map((v,i)=>({v,i}));for(let k=tilePool.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[tilePool[k],tilePool[j]]=[tilePool[j],tilePool[k]]}}}
 function mathOption(s){return `<span class="math-option">${String(s).split(/(\[\[[^\]]+\]\])/g).filter(Boolean).map(p=>{const m=p.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/);return m?`<span class="fraction"><span class="numerator">${esc(m[1])}</span><span class="denominator">${esc(m[2])}</span></span>`:esc(p)}).join('')}</span>`}
 function anovaStageTable(a){const v=a.anovaTable;if(!v)return'';const labels=[tr('Treatment','組間','组间'),tr('Error','組內','组内'),tr('Total','總計','总计')],heads=[tr('Source','來源','来源'),'SS','df','MS','F'];return `<div class="anova-wrap stage-anova-table"><table class="anova-preview" aria-label="${tr('Known ANOVA data','已知ANOVA資料','已知ANOVA数据')}"><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${v.rows.map((row,r)=>`<tr><th scope="row">${labels[r]}</th>${row.map((cell,c)=>`<td class="${v.focus[0]===r&&v.focus[1]===c+1?'anova-focus ':''}${cell==='?'?'unknown':'known'}">${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="anova-note">${tr('The table shows everything known up to this step.','表格顯示截至本步驟的所有已知資料。','表格显示截至本步骤的所有已知数据。')}</div></div>`}
 function referenceLookupTable(a,stages){const ref=a.tableReference;if(!ref)return'';const v=stages[ref.stage],hit=ref.highlight||v.correct;return `<p class="table-note">${esc(v.note[L])}</p><div class="lookup-wrap"><table class="lookup-grid" aria-label="${tr('Reference Z table','參考Z表','参考Z表')}"><thead><tr><th>${esc(v.axis)}</th>${(v.localCols?.[L]||v.cols).map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${v.cells.map((row,r)=>`<tr><th scope="row">${esc(v.rows[r])}</th>${row.map((value,c)=>`<td><button type="button" disabled class="${r===hit[0]&&c===hit[1]?'reference-target':''}">${esc(value)}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function stageContextVisual(i,j,a,stages,d){
+  if(i===3&&j===14){
+    return `<div class="z-position-visual" role="img" aria-label="${esc(tr('Standard normal distribution: A is two standard deviations below the mean, B is at the mean, and C is one and a half standard deviations above the mean.','標準正態分布：A位於平均數左側2個標準差，B位於平均數，C位於平均數右側1.5個標準差。','标准正态分布：A位于均值左侧2个标准差，B位于均值，C位于均值右侧1.5个标准差。'))}"><svg viewBox="0 0 560 220" aria-hidden="true"><text class="z-title" x="280" y="22" text-anchor="middle">${esc(tr('Standard normal distribution','標準正態分布','标准正态分布'))}</text><path class="z-area" d="M45 160 C92 160 106 153 137 137 C185 111 211 45 280 38 C349 45 375 111 423 137 C454 153 468 160 515 160 L515 160 L45 160 Z"/><path class="z-curve" d="M45 160 C92 160 106 153 137 137 C185 111 211 45 280 38 C349 45 375 111 423 137 C454 153 468 160 515 160"/><line class="z-axis" x1="38" y1="160" x2="522" y2="160"/><path class="z-arrow" d="M522 160l-13-8v16z"/><line class="z-marker" x1="130" y1="132" x2="130" y2="160"/><line class="z-marker" x1="280" y1="38" x2="280" y2="160"/><line class="z-marker" x1="393" y1="116" x2="393" y2="160"/><circle class="z-point" cx="130" cy="132" r="7"/><circle class="z-point" cx="280" cy="38" r="7"/><circle class="z-point" cx="393" cy="116" r="7"/><text class="z-letter" x="130" y="116" text-anchor="middle">A</text><text class="z-letter" x="280" y="64" text-anchor="middle">B</text><text class="z-letter" x="393" y="100" text-anchor="middle">C</text><line class="z-tick" x1="130" y1="154" x2="130" y2="166"/><line class="z-tick" x1="280" y1="154" x2="280" y2="166"/><line class="z-tick" x1="393" y1="154" x2="393" y2="166"/><text x="130" y="188" text-anchor="middle">${esc(tr('2 SD below','左側 2σ','左侧 2σ'))}</text><text x="280" y="188" text-anchor="middle">${esc(tr('Mean','平均數','均值'))}</text><text x="393" y="188" text-anchor="middle">${esc(tr('1.5 SD above','右側 1.5σ','右侧 1.5σ'))}</text></svg></div>`;
+  }
   if(i===7&&j===3){
     const group=tr('Group','組別','组别');
     return `<div class="road-paint-table"><table class="anova-preview" aria-label="${tr('Road paint sample data','道路塗料樣本資料','道路涂料样本数据')}"><thead><tr><th>${group}</th><th>n</th><th><span class="xbar">x</span></th><th>s</th></tr></thead><tbody><tr><th>${tr('Group 1','第1組','第1组')}</th><td>35</td><td>36.2</td><td>1.14</td></tr><tr><th>${tr('Group 2','第2組','第2组')}</th><td>40</td><td>37.0</td><td>1.30</td></tr></tbody></table><div class="anova-note">${tr('Independent populations','兩個總體互相獨立','两个总体相互独立')} · H₀: μ₁=μ₂ · H₁: μ₁≠μ₂ · α=0.01</div></div>`;
@@ -7648,8 +7841,18 @@ window.checkLeaderboardNickname=checkLeaderboardNickname;
 function leaderboardDisplayName(value){const checked=checkLeaderboardNickname(value);return checked.blocked?'**':checked.nickname}
 function renderLeaderboardData(){const visits=document.getElementById('visitTotal'),body=document.getElementById('leaderboardBody');if(!visits||!body)return;const data=window.firebaseStatsData||{};visits.textContent=Number.isFinite(data.visits)?data.visits:'—';if(data.error){body.innerHTML=`<div class="leaderboard-empty">${tr('Leaderboard is temporarily unavailable.','排行榜暫時無法載入。','排行榜暂时无法载入。')}</div>`;return}if(!data.ready){body.innerHTML=`<div class="leaderboard-empty">${tr('Connecting…','正在連線…','正在连接…')}</div>`;return}const scores=(data.scores||[]).slice().sort((a,b)=>leaderboardRating(b)-leaderboardRating(a)||(b.score/b.total)-(a.score/a.total)||b.total-a.total||a.durationMs-b.durationMs||String(a.nickname).localeCompare(String(b.nickname))).slice(0,50);if(!scores.length){body.innerHTML=`<div class="leaderboard-empty">${tr('No scores yet. Complete a random quiz to be first!','暫時未有成績。完成隨機組題，成為第一名吧！','暂时没有成绩。完成随机组题，成为第一名吧！')}</div>`;return}body.innerHTML=scores.map((s,i)=>`<div class="leaderboard-row${s.id===window.currentLeaderboardEntryId?' current-entry':''}" data-score-id="${esc(s.id||'')}"><span class="rank">${['🥇','🥈','🥉'][i]||i+1}</span><span class="name">${esc(leaderboardDisplayName(s.nickname))}</span><span class="score">${s.score}/${s.total}</span><span class="time">${leaderboardTime(s.durationMs)}</span></div>`).join('');const current=body.querySelector('.current-entry');if(current)setTimeout(()=>current.scrollIntoView({behavior:'smooth',block:'center'}),120)}
 function leaderboard(){transition++;busy=false;queue=[];mode='leaderboard';save();M.innerHTML=`<section class="leaderboard-page"><div class="leaderboard-intro"><div class="leaderboard-mascot" role="img" aria-label="Iris"><img src="assets/iris-happy-transparent.png" alt="Iris"></div><div class="bubble-stack"><div class="visitor-bubble">${tr('Already ','已有','已有')}<strong id="visitTotal">—</strong>${tr(' people have joined the challenge. Give it a try!','人加入挑戰，快來試試吧！','人加入挑战，快来试试吧！')}</div><div class="visitor-bubble quiz-hint-bubble"><span class="random-quiz-icon" aria-hidden="true">${ico('shuffle')}</span>${tr('Complete one random quiz to join the leaderboard.','完成一次random quiz就可以加入排行榜。','完成一次random quiz就可以加入排行榜。')}</div></div></div><div class="leaderboard-card"><div class="leaderboard-head"><span>${tr('Rank','名次','名次')}</span><span>${tr('Nickname','暱稱','昵称')}</span><span style="text-align:right">${tr('Score','答對','答对')}</span><span style="text-align:right">${tr('Time','用時','用时')}</span></div><div id="leaderboardBody"><div class="leaderboard-empty">${tr('Connecting…','正在連線…','正在连接…')}</div></div></div></section>${nav('trophy')}`;renderLeaderboardData();window.scrollTo(0,0)}
-startRandom=function(){document.querySelectorAll('.celebration').forEach(e=>e.remove());transition++;mode='random';randomStartedAt=Date.now();randomElapsed=0;let all=bank.flatMap((unit,i)=>unit.map((_,j)=>[i,j])).filter(([i,j])=>!removedQuestionKeys.has(i+':'+j));for(let i=all.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}queue=[];let remaining=randomCount;for(const item of all){const weight=randomQuestionWeight(item);if(weight<=remaining){queue.push(item);remaining-=weight;if(!remaining)break}}randomTotalSteps=randomCount-remaining;if(randomTotalSteps<randomCount){for(const item of all){if(queue.some(q=>q[0]===item[0]&&q[1]===item[1])||randomQuestionWeight(item)!==1)continue;queue.push(item);randomTotalSteps++;if(randomTotalSteps===randomCount)break}}begin()};
-randomComplete=function(){mode='randomResult';randomElapsed=randomElapsed||Math.max(1000,Date.now()-randomStartedAt);randomScore=[correct,randomTotalSteps||randomScore[1]];let savedNick='';try{savedNick=localStorage.getItem('statsAdventureNickname')||''}catch(e){}M.innerHTML=`<section class="lesson-result random-result-page"><button class="random-result-close" onclick="randomMenu()" aria-label="${tr('Close','關閉','关闭')}">×</button><div class="finish-iris">${irisFace('complete')}</div><h1>${tr('Quiz complete!','練習完成！','练习完成！')}</h1><div class="result-score">${randomScore[0]}/${randomScore[1]}</div><div class="random-result-time">${tr('Time','用時','用时')}：${leaderboardTime(randomElapsed)}</div><div class="score-submit"><label for="leaderNickname">${tr('Add this score to the leaderboard','把這次成績加入排行榜','把这次成绩加入排行榜')}</label><div class="score-submit-row"><input id="leaderNickname" maxlength="12" autocomplete="nickname" value="${esc(savedNick)}" placeholder="${tr('Nickname','暱稱','昵称')}"><button class="green" id="scoreSubmitButton" onclick="submitLeaderboardScore()">${tr('Submit','提交','提交')}</button></div><div id="scoreSubmitStatus" class="score-submit-status"></div></div></section>`;window.scrollTo(0,0)};
+const recordWithoutRandomDuplicateGuard=record;
+let randomRecordedSteps=new Set();
+record=function(ok){
+  if(mode==='random'){
+    const token=`${pos}:${activeStages()?stageIndex:'question'}`;
+    if(randomRecordedSteps.has(token))return;
+    randomRecordedSteps.add(token);
+  }
+  recordWithoutRandomDuplicateGuard(ok);
+};
+startRandom=function(){document.querySelectorAll('.celebration').forEach(e=>e.remove());transition++;mode='random';randomRecordedSteps=new Set();randomStartedAt=Date.now();randomElapsed=0;let all=bank.flatMap((unit,i)=>unit.map((_,j)=>[i,j])).filter(([i,j])=>!removedQuestionKeys.has(i+':'+j));for(let i=all.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}queue=[];let remaining=randomCount;for(const item of all){const weight=randomQuestionWeight(item);if(weight<=remaining){queue.push(item);remaining-=weight;if(!remaining)break}}randomTotalSteps=randomCount-remaining;if(randomTotalSteps<randomCount){for(const item of all){if(queue.some(q=>q[0]===item[0]&&q[1]===item[1])||randomQuestionWeight(item)!==1)continue;queue.push(item);randomTotalSteps++;if(randomTotalSteps===randomCount)break}}begin()};
+randomComplete=function(){mode='randomResult';randomElapsed=randomElapsed||Math.max(1000,Date.now()-randomStartedAt);const total=randomTotalSteps||randomScore[1];randomScore=[Math.min(correct,total),total];let savedNick='';try{savedNick=localStorage.getItem('statsAdventureNickname')||''}catch(e){}M.innerHTML=`<section class="lesson-result random-result-page"><button class="random-result-close" onclick="randomMenu()" aria-label="${tr('Close','關閉','关闭')}">×</button><div class="finish-iris">${irisFace('complete')}</div><h1>${tr('Quiz complete!','練習完成！','练习完成！')}</h1><div class="result-score">${randomScore[0]}/${randomScore[1]}</div><div class="random-result-time">${tr('Time','用時','用时')}：${leaderboardTime(randomElapsed)}</div><div class="score-submit"><label for="leaderNickname">${tr('Add this score to the leaderboard','把這次成績加入排行榜','把这次成绩加入排行榜')}</label><div class="score-submit-row"><input id="leaderNickname" maxlength="12" autocomplete="nickname" value="${esc(savedNick)}" placeholder="${tr('Nickname','暱稱','昵称')}"><button class="green" id="scoreSubmitButton" onclick="submitLeaderboardScore()">${tr('Submit','提交','提交')}</button></div><div id="scoreSubmitStatus" class="score-submit-status"></div></div></section>`;window.scrollTo(0,0)};
 async function submitLeaderboardScore(){const input=document.getElementById('leaderNickname'),button=document.getElementById('scoreSubmitButton'),status=document.getElementById('scoreSubmitStatus'),checked=checkLeaderboardNickname(input?.value||''),nickname=checked.nickname;if(!status||!button)return;status.classList.remove('error');if(!nickname){status.textContent=tr('Please enter a nickname.','請輸入暱稱。','请输入昵称。');status.classList.add('error');input?.focus();return}if(checked.length>12){status.textContent=tr('Nickname must be 1–12 characters.','暱稱必須為 1–12 個字符。','昵称必须为 1–12 个字符。');status.classList.add('error');input?.focus();return}if(checked.blocked){status.textContent=tr('This nickname may contain content that is unsuitable for a public leaderboard. Please choose another nickname.','這個暱稱可能含有不適合公開排行榜的內容，請換一個暱稱。','这个昵称可能含有不适合公开排行榜的内容，请换一个昵称。');status.classList.add('error');input?.focus();return}if(!window.statsFirebase){status.textContent=tr('Still connecting. Please try again in a moment.','仍在連線，請稍後再試。','仍在连接，请稍后再试。');status.classList.add('error');return}button.disabled=true;status.textContent=tr('Submitting…','正在提交…','正在提交…');try{const entryId=await window.statsFirebase.submitScore(nickname,randomScore[0],randomScore[1],randomElapsed);try{localStorage.setItem('statsAdventureNickname',nickname)}catch(e){}window.currentLeaderboardEntryId=entryId;leaderboard()}catch(e){status.textContent=tr('Could not submit. Please try again.','提交失敗，請再試一次。','提交失败，请再试一次。');status.classList.add('error');button.disabled=false}}
 celebrate=function(big,label){document.querySelectorAll('.celebration').forEach(e=>e.remove());const el=document.createElement('div');el.className='celebration '+(big?'big':'');el.innerHTML=(big?'':`<div class="success-pop">${ico('check')}<strong>${label||tr('Great job!','真棒！','真棒！')}</strong></div>`)+Array.from({length:big?44:20},(_,i)=>`<i style="--x:${3+Math.random()*94}vw;--r:${Math.random()*720}deg;--d:${Math.random()*.35}s;--c:${['#ffcd36','#58cc02','#a886e8','#60bdf1','#ff7f78'][i%5]}"></i>`).join('');document.body.append(el);setTimeout(()=>el.remove(),big?2800:520)};
 // Arm the automatic advance before drawing the feedback screen. If a malformed
@@ -7766,5 +7969,6 @@ try{
 .leaderboard-intro{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 16px}.leaderboard-mascot{position:static;width:132px;flex:0 0 132px;margin:0;line-height:0}.leaderboard-mascot .trophy-prop{display:none}.visitor-bubble{position:relative;max-width:250px;padding:13px 16px;border:2px solid #dfd0ef;border-radius:18px;background:#fff;color:#6d479c;font-size:15px;font-weight:800;line-height:1.45;box-shadow:0 4px 0 #d6c3e8}.visitor-bubble:before{content:'';position:absolute;left:-11px;bottom:22px;width:18px;height:18px;background:#fff;border-left:2px solid #dfd0ef;border-bottom:2px solid #dfd0ef;transform:rotate(45deg)}.visitor-bubble strong{font-size:20px;color:#5f3991}.score-submit-row{display:grid;gap:10px}.score-submit input{width:100%;min-width:0;padding:14px 13px}.score-submit button{width:100%}@media(max-width:520px){.leaderboard-intro{align-items:flex-end;gap:8px}.leaderboard-mascot{width:104px;flex-basis:104px}.visitor-bubble{max-width:210px;padding:11px 13px;font-size:13px}.visitor-bubble strong{font-size:18px}}
 .bubble-stack{display:grid;gap:10px}.bubble-stack .visitor-bubble{max-width:290px}.bubble-stack .visitor-bubble:before{bottom:18px}.quiz-hint-bubble{display:flex;align-items:center;gap:8px;color:#756b7d;font-size:13px}.random-quiz-icon{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:#eaf7ff;color:#168bc3}.random-quiz-icon svg{width:19px;height:19px}.leaderboard-row:nth-child(1) .rank,.leaderboard-row:nth-child(2) .rank,.leaderboard-row:nth-child(3) .rank{display:inline-grid;place-items:center;width:28px;height:28px;font-size:21px;line-height:1}@media(max-width:520px){.bubble-stack{gap:8px}.bubble-stack .visitor-bubble{max-width:220px}.quiz-hint-bubble{font-size:12px}.random-quiz-icon{flex-basis:25px;width:25px;height:25px}.random-quiz-icon svg{width:17px;height:17px}}
 .previous-answer-wrap{display:flex;justify-content:flex-end;gap:5px;min-height:32px}.previous-answer-toggle.previous-answer-icon,.quiziris+.previous-answer-wrap .previous-answer-toggle.previous-answer-icon,.question-report-icon,.quiziris+.previous-answer-wrap .question-report-icon{display:inline-grid;place-items:center;width:32px;height:32px;min-height:32px;padding:0;border-width:1px;border-bottom-width:3px;border-radius:50%;font-size:16px;line-height:1;box-shadow:none}.question-report-icon,.quiziris+.previous-answer-wrap .question-report-icon{background:#fff5f3;border-color:#e8aaa2;color:#bd554c;pointer-events:auto}.report-modal{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px;background:rgba(55,40,61,.42)}.report-card{position:relative;width:min(420px,100%);padding:22px;border:2px solid #dfd0e9;border-radius:22px;background:#fffdf9;box-shadow:0 12px 36px rgba(58,40,65,.22)}.report-card h2{margin:0 36px 8px 0}.report-card p{margin:4px 0 12px;color:#796d80}.report-close{position:absolute;top:10px;right:10px;width:34px;height:34px;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;color:#8b7b91;font-size:28px}.report-choice{display:flex;align-items:center;gap:9px;margin:8px 0;padding:10px 12px;border:1px solid #e7ddea;border-radius:12px;background:#fff;font-weight:750}.report-choice input{width:18px;height:18px;accent-color:#8a68ba}.report-card textarea{min-height:76px;margin:6px 0 10px}.report-submit{width:100%}.report-status{min-height:22px;margin-top:8px;text-align:center;color:#b14b45;font-size:14px}.report-status.success{color:#3c8d35}.celebration i{display:block;width:14px;height:20px;animation-duration:2.05s;animation-timing-function:linear;will-change:transform}.celebration:not(.big){z-index:99999}.random-result-time{margin-top:5px;color:#786b82;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.leaderboard-row .rank{display:inline-grid!important;place-items:center;justify-self:center;width:30px!important;height:30px!important;font-size:16px!important;line-height:1!important;text-align:center;font-variant-numeric:tabular-nums}.leaderboard-row:nth-child(-n+3) .rank{font-size:21px!important}@media(max-width:580px){.lookup-grid{font-size:8px}.lookup-grid th{font-size:8px}.lookup-grid button{font-size:8px;letter-spacing:-.04em}}@media(max-width:420px){.lookup-grid{border-spacing:1px;font-size:7px}.lookup-grid th{font-size:7px;padding:5px 0}.lookup-grid button{font-size:7px;min-height:31px;padding:1px 0;border-radius:4px}}@media(prefers-reduced-motion:reduce){.celebration i{display:block!important;animation:fall 1.3s var(--d) linear both!important}}
+.z-position-visual{margin:8px 0 16px;padding:8px 10px;border:2px solid #e6d8ef;border-radius:18px;background:#fffdf9}.z-position-visual svg{display:block;width:100%;height:auto;overflow:visible}.z-position-visual text{fill:#65586e;font:700 15px system-ui,sans-serif}.z-position-visual .z-title{fill:#654585;font-size:17px;font-weight:900}.z-position-visual .z-area{fill:#eee4fa;opacity:.75}.z-position-visual .z-curve{fill:none;stroke:#8063a1;stroke-width:5;stroke-linecap:round}.z-position-visual .z-axis,.z-position-visual .z-tick{stroke:#8063a1;stroke-width:3;stroke-linecap:round}.z-position-visual .z-marker{stroke:#b292d3;stroke-width:2.5;stroke-dasharray:6 5}.z-position-visual .z-arrow,.z-position-visual .z-point{fill:#9b7bc9}.z-position-visual .z-letter{fill:#654585;font-size:20px;font-weight:900}@media(max-width:420px){.z-position-visual{padding:5px}.z-position-visual text{font-size:12px}.z-position-visual .z-title{font-size:15px}}
 </style>
 </html>
